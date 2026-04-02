@@ -1,27 +1,27 @@
 # Client & Order Management API
 
-REST API desenvolvida com **Spring Boot** para gerenciamento de relacionamento **One-to-Many (1:N)** entre **Clientes** e **Pedidos**.
+REST API developed with **Spring Boot** to manage **One-to-Many (1:N)** relationships between **Clients** and **Orders**.
 
-O foco principal deste projeto é a **validação da camada de serviço**, **integridade relacional**, uso de **Spring Data JPA** e **queries customizadas**.
-
----
-
-## 📌 Sobre o Projeto
-
-Este sistema permite:
-
-- Cadastro de clientes
-- Cadastro de pedidos vinculados a um cliente
-- Validação para impedir pedidos com clientes inexistentes
-- Consulta de pedidos e clientes
-- Filtros personalizados com JPA
-- Ordenação de pedidos por ID
-
-O projeto foi desenvolvido como parte da **Atividade 2 - Spring Boot Relationship Validation**.
+The main focus of this project is **service-layer validation**, **relational integrity**, use of **Spring Data JPA**, and **custom query methods**.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 📌 About the Project
+
+This system allows:
+
+- Client registration
+- Order creation linked to a client
+- Validation to prevent orders for non-existent clients
+- Client and order listing
+- Custom filtering with JPA queries
+- Order sorting by ID
+
+This project was developed as part of **Activity 2 - Spring Boot Relationship Validation**.
+
+---
+
+## 🛠️ Technologies Used
 
 - Java 17+
 - Spring Boot
@@ -34,34 +34,31 @@ O projeto foi desenvolvido como parte da **Atividade 2 - Spring Boot Relationshi
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Project Structure
 
 ```bash
 src
- ├── controller
- ├── service
- ├── repository
- ├── dto
- ├── entity
- ├── exception
- └── config
+ ├── presentation
+ ├── application
+ ├── infrastructure
+ └── domain
 ```
 
 ---
 
-## 📌 Relacionamento entre Entidades
+## 📌 Entity Relationship
 
-O sistema utiliza relacionamento **One-to-Many (1:N)**:
+The system uses a **One-to-Many (1:N)** relationship:
 
 ```text
 Client (1) ---- (N) Order
 ```
 
-Um cliente pode possuir vários pedidos.
+One client can have multiple orders.
 
 ---
 
-## 📦 Entidades
+## 📦 Entities
 
 ### Client
 
@@ -90,7 +87,7 @@ public class Order {
 
 ## 🛠️ Repository Layer
 
-Queries customizadas implementadas no `OrderRepository`:
+Custom query methods implemented in `OrderRepository`:
 
 ```java
 public interface OrderRepository extends JpaRepository<Order, Long> {
@@ -109,9 +106,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 ## ⚙️ Service Layer Validation
 
-A camada de serviço garante a integridade relacional.
+The service layer ensures relational integrity.
 
-Antes de salvar um pedido, o sistema valida se o cliente existe.
+Before saving an order, the system validates whether the client exists.
 
 ```java
 public Order save(OrderRequestDTO dto) {
@@ -128,33 +125,33 @@ public Order save(OrderRequestDTO dto) {
 
 ---
 
-## 🔌 Endpoints da API
+## 🔌 API Endpoints
 
-### 👤 Clientes
+### 👤 Clients
 
-| Método | Endpoint | Descrição |
-|---------|----------|------------|
-| POST | `/clients` | Cadastrar cliente |
-| GET | `/clients` | Listar clientes |
-
----
-
-### 📦 Pedidos
-
-| Método | Endpoint | Descrição |
-|---------|----------|------------|
-| POST | `/orders` | Criar pedido |
-| GET | `/orders` | Listar todos |
-| GET | `/orders/{id}` | Buscar por ID |
-| GET | `/orders/search?id=1&description=test` | Filtro por ID + descrição |
-| GET | `/orders/client/{id}` | Buscar pedidos por cliente |
-| GET | `/orders/client/{id}/sorted` | Pedidos ordenados por ID |
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/clients` | Register a new client |
+| GET | `/clients` | List all clients |
 
 ---
 
-## 📥 Exemplo de Requisição
+### 📦 Orders
 
-### Criar Cliente
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/orders` | Create a new order |
+| GET | `/orders` | List all orders |
+| GET | `/orders/{id}` | Find order by ID |
+| GET | `/orders/search?id=1&description=test` | Filter by ID and description |
+| GET | `/orders/client/{id}` | List orders by client ID |
+| GET | `/orders/client/{id}/sorted` | List client orders sorted by ID |
+
+---
+
+## 📥 Request Example
+
+### Create Client
 
 ```json
 {
@@ -164,23 +161,23 @@ public Order save(OrderRequestDTO dto) {
 
 ---
 
-### Criar Pedido
+### Create Order
 
 ```json
 {
-  "description": "Notebook Dell",
+  "description": "Dell Notebook",
   "clientId": 1
 }
 ```
 
 ---
 
-## 📤 Exemplo de Resposta
+## 📤 Response Example
 
 ```json
 {
   "id": 1,
-  "description": "Notebook Dell",
+  "description": "Dell Notebook",
   "client": {
     "id": 1,
     "name": "Daniel"
@@ -190,7 +187,7 @@ public Order save(OrderRequestDTO dto) {
 
 ---
 
-## ✅ Requisitos Implementados
+## ✅ Implemented Requirements
 
 - [x] Register Client
 - [x] Register Order linked to Client ID
@@ -202,17 +199,17 @@ public Order save(OrderRequestDTO dto) {
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 How to Run the Project
 
-### 1. Clonar repositório
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/seu-usuario/seu-repositorio.git
+git clone https://github.com/your-username/your-repository.git
 ```
 
 ---
 
-### 2. Entrar no projeto
+### 2. Navigate to the project folder
 
 ```bash
 cd client-order-api
@@ -220,7 +217,7 @@ cd client-order-api
 
 ---
 
-### 3. Rodar aplicação
+### 3. Run the application
 
 ```bash
 mvn spring-boot:run
@@ -236,21 +233,21 @@ http://localhost:8080
 
 ---
 
-## 🎯 Objetivo do Projeto
+## 🎯 Project Goals
 
-Este projeto foi criado para praticar:
+This project was created to practice:
 
-- Relacionamentos JPA
-- Spring Boot REST API
-- DTOs
-- Exception Handling
-- Service Validation
-- Query Methods
-- Boas práticas em arquitetura em camadas
+- JPA relationships
+- Spring Boot REST API development
+- DTO usage
+- Exception handling
+- Service-layer validation
+- Custom query methods
+- Layered architecture best practices
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
-Desenvolvido por **Daniel**  
+Developed by **Daniel**  
 Full Stack Developer | Java | Spring Boot | SQL
